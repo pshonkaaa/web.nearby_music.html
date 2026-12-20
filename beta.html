@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Android beta | Nearby Music</title>
+  <meta name="description" content="Join the Nearby Music Android beta through Google Groups and Google Play. Try offline playback and listen in sync over Wi-Fi.">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .hero .wrap { padding-block: clamp(42px, 5vw, 82px); }
+    h1 { font-size: clamp(50px, 5.7vw, 88px); }
+    .hero p { margin-block: 1.1rem 1.6rem; }
+    .steps { padding: 0; margin: 0; list-style: none; max-width: min(41vw, 480px); }
+    .steps li { position: relative; margin: 0; padding: 0 0 25px 48px; }
+    .steps li:last-child { padding-bottom: 0; }
+    .steps li + li::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      bottom: calc(100% + 5px);
+      width: 2px;
+      height: 15px;
+      background: #b7d2f6;
+    }
+    .number {
+      position: absolute;
+      inset: 0 auto auto 0;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: white;
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .steps h2 { font-size: 21px; line-height: 34px; margin-bottom: 3px; }
+    .steps a { display: inline-flex; align-items: center; gap: .55rem; font-weight: 600; }
+    .steps .button { margin-top: 13px; padding: .62rem 1.15rem; text-decoration: none; }
+    .steps li:last-child a { margin-top: 6px; min-height: 42px; }
+    .steps svg { width: 17px; height: 17px; flex-shrink: 0; }
+    .help { padding-block: clamp(36px, 5vw, 72px); display: grid; grid-template-columns: 1fr 1fr; gap: 7%; }
+    .help p { margin-top: 10px; text-wrap: pretty; }
+    .help a { overflow-wrap: anywhere; }
+    @media (min-width: 741px) {
+      .hero { background: #e8f2ff; position: relative; isolation: isolate; overflow: hidden; }
+      .hero::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        margin: auto;
+        width: min(105vw, 1900px);
+        height: min(44vw, 796px);
+        background: url("assets/headphones.webp") center / 100% auto no-repeat;
+        mask-image: linear-gradient(90deg, transparent 30%, #0002 43%, black 57%),
+                    linear-gradient(transparent, black 10% 90%, transparent);
+        mask-composite: intersect;
+      }
+    }
+    @media (min-width: 741px) and (max-width: 1200px) {
+      .hero .wrap { padding-block: 38px; }
+      .steps { max-width: 44vw; }
+    }
+    @media (max-width: 740px) {
+      .hero .wrap { padding: 38px 0 12px; }
+      .hero::after { height: min(58vw, 320px); background-size: 134% auto; background-position: right center; }
+      h1 { font-size: clamp(40px, 10.8vw, 64px); }
+      .steps { max-width: 430px; margin-inline: auto; text-align: left; }
+      .steps h2 { font-size: 19px; }
+      .steps li { padding-left: 43px; }
+      .help { grid-template-columns: 1fr; gap: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img src="assets/icon.png" width="40" height="40" alt="">Nearby Music
+      </a>
+      <nav aria-label="Main">
+        <a href="index.html">Overview</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="beta-title">
+      <div class="wrap">
+        <h1 id="beta-title">Join the<br><span>Android beta</span></h1>
+        <p>Use the <strong>same Google Account</strong> for both steps and on your Android device.</p>
+        <ol class="steps" role="list">
+          <li>
+            <span class="number" aria-hidden="true">1</span>
+            <h2>Join the Google Group</h2>
+            Select <strong>Join group</strong> in Google Groups, then come back to this page.<br>
+            <a class="button" href="https://groups.google.com/g/nearby-music-testers" target="_blank" rel="noopener noreferrer">
+              Open Google Groups
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg>
+            </a>
+          </li>
+          <li>
+            <span class="number" aria-hidden="true">2</span>
+            <h2>Become a tester</h2>
+            Once the beta opens, select <strong>Become a tester</strong> on Google Play, then follow the link to install Nearby Music.<br>
+            <a href="https://play.google.com/apps/testing/dev.pshonka.my_music" target="_blank" rel="noopener noreferrer">
+              Check Google Play
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section class="wrap help" aria-label="Beta help">
+      <div>
+        <h2>App unavailable?</h2>
+        <p>You can join the group before the first release. Google Play only opens enrollment once the beta is published. If you just joined, check your account and try again later.</p>
+        <p>Already in the internal test? Once the closed beta is live, leave the internal test in Google Play before completing step 2.</p>
+      </div>
+      <div>
+        <h2>What should I try?</h2>
+        <p>Play a track, switch to another app and check that the music keeps playing. With two devices on the same Wi-Fi network, try <a href="support.html#together">listening together</a>.</p>
+        <p>For demo access or feedback, email <a href="mailto:pshonka.dev@gmail.com?subject=Nearby%20Music%20Android%20beta">pshonka.dev@gmail.com</a>. Include your device model and Android version when reporting a problem.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap bar">
+    <span>© 2026 Nearby Music</span>
+    <nav aria-label="Resources">
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+  </footer>
+</body>
+</html>
