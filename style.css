@@ -1,0 +1,197 @@
+:root {
+  --ink: #122240;
+  --muted: #435673;
+  --blue: #0864d9;
+  --line: #dae5f4;
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  scroll-padding-top: 2rem;
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+a { color: var(--blue); text-underline-offset: .22em; }
+a:hover { text-decoration: underline; }
+a:focus-visible, input:focus-visible + label {
+  outline: 3px solid #1972de;
+  outline-offset: 4px;
+}
+
+.wrap { width: min(84%, 1200px); margin-inline: auto; }
+.bar, nav, .brand, .actions, .button {
+  display: flex;
+  align-items: center;
+}
+.bar { justify-content: space-between; min-height: 82px; }
+.bar a, .actions a { text-decoration: none; }
+.brand { gap: 10px; font-size: 23px; font-weight: 720; letter-spacing: -.05em; }
+.brand, nav a { color: var(--ink); }
+nav { gap: clamp(20px, 3vw, 46px); font-weight: 550; font-size: 15px; }
+nav a:hover, [aria-current] { color: var(--blue); }
+header [aria-current] { position: relative; }
+header [aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -7px;
+  height: 2px;
+  background: currentColor;
+}
+
+.hero {
+  background: #e7f1ff url("assets/headphones.webp") center / cover no-repeat;
+  display: grid;
+  align-items: center;
+  min-height: clamp(455px, 42vw, 780px);
+}
+.hero .wrap { padding: 2rem 0 4rem; }
+h1, h2 { font-weight: 720; line-height: 1.06; letter-spacing: -.038em; }
+h1 { font-size: clamp(62px, 6.35vw, 104px); }
+h1 span { color: var(--blue); }
+p, li { color: var(--muted); }
+.hero p {
+  margin: 1.3rem 0 1.85rem;
+  font-size: clamp(18px, 1.45vw, 23px);
+  line-height: 1.48;
+  max-width: min(36vw, 25em);
+  text-wrap: pretty;
+}
+.actions { gap: 1.6rem; font-size: 16px; font-weight: 600; }
+.actions span { font-size: 1.22em; }
+.button {
+  gap: .75rem;
+  background: var(--blue);
+  color: white;
+  padding: .68rem 1.45rem;
+  border-radius: 2rem;
+  box-shadow: 0 6px 16px #0758b621;
+}
+.button:hover { background: #004fb7; }
+.actions a + a { color: #104c99; }
+.actions a + a:hover { text-decoration: underline; }
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding-block: clamp(50px, 5vw, 84px);
+}
+.features article { padding-inline: clamp(22px, 3.5vw, 60px); }
+.features article:where(:first-child) { padding-left: 0; }
+.features article:where(:last-child) { padding-right: 0; }
+.features article + article { border-left: 1px solid var(--line); }
+.features svg {
+  color: var(--blue);
+  stroke: currentColor;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.2;
+  width: 36px;
+  display: block;
+  margin-bottom: 20px;
+}
+h2 { font-size: clamp(22px, 1.8vw, 28px); letter-spacing: -.035em; line-height: 1.2; }
+.features p { margin-top: 10px; max-width: 35ch; }
+
+#preview {
+  text-align: center;
+  padding: 46px 0 0;
+  background: #eff5ff;
+  border-radius: 32px;
+  overflow: hidden;
+  margin-bottom: 64px;
+}
+#preview h2 { font-size: clamp(32px, 3.3vw, 50px); }
+fieldset { margin: 24px 0 0; min-width: 0; padding: 0; border: 0; }
+legend, input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+label {
+  display: inline-block;
+  padding: 8px 22px;
+  border-radius: 24px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+}
+label:hover { color: var(--blue); }
+input:checked + label { background: var(--blue); color: white; }
+.screens {
+  margin-top: 24px;
+  background: linear-gradient(#eff5ff, #d6e8ff);
+  height: clamp(385px, 50vw, 660px);
+  mask-image: linear-gradient(transparent, black 7%);
+}
+.screens img { display: none; width: 100%; height: 100%; object-fit: contain; }
+.screens img.iphone { width: auto; margin: auto; }
+.iphone, .ipad { mask-image: linear-gradient(90deg, transparent, black 12% 88%, transparent); }
+#iphone:checked ~ .screens .iphone,
+#ipad:checked ~ .screens .ipad,
+#mac:checked ~ .screens .mac { display: block; }
+
+.document { width: min(88%, 740px); margin: clamp(45px, 7vw, 100px) auto; font-size: 18px; }
+body:has(.document) { background: linear-gradient(#e9f3ff, white 420px) 0 82px no-repeat; }
+.document h1 { font-size: clamp(44px, 6vw, 74px); }
+.document h2 { margin: 2em 0 .65em; }
+.document p + p { margin-top: 1em; }
+.document .intro { font-size: 1.16em; margin-top: 1em; }
+strong { color: var(--ink); }
+ol { padding-left: 1.45em; }
+li { padding-left: .4em; margin-bottom: .6em; }
+li::marker { color: var(--blue); font-weight: bold; }
+aside { margin-top: 3em; padding: clamp(22px, 4vw, 40px); border-radius: 24px; background: #eff6ff; }
+.document aside h2 { margin-top: 0; }
+aside a { display: inline-block; margin-top: 1em; font-weight: 600; overflow-wrap: anywhere; }
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+
+@media (min-width: 1900px) {
+  .hero { background-size: 1900px auto; background-color: #e2eeff; }
+}
+@media (max-width: 1100px) {
+  .wrap { width: 90%; }
+  .hero { background-position: 55% center; }
+  .actions { gap: 14px; font-size: 14px; }
+  .button { padding-inline: 18px; }
+}
+@media (max-width: 870px) {
+  .hero { background-position: 63% center; }
+  .hero p { max-width: 42vw; }
+  .actions { flex-direction: column; align-items: start; gap: 8px; }
+  .hero .wrap { padding-bottom: 2rem; }
+  .features article { padding-inline: 18px; }
+}
+@media (max-width: 740px) {
+  .bar { min-height: 70px; }
+  .brand { font-size: 19px; gap: 6px; }
+  .brand img { width: 33px; height: 33px; }
+  nav { font-size: 14px; gap: 16px; }
+  header nav a:first-child { display: none; }
+  .hero { position: relative; background: #e8f2ff; text-align: center; }
+  .hero::after {
+    content: "";
+    background: url("assets/headphones.webp") 93% center / cover;
+    height: min(80vw, 420px);
+    mask-image: linear-gradient(transparent, black 12%);
+  }
+  .hero .wrap { padding: 38px 0 0; }
+  h1 { font-size: clamp(52px, 12vw, 72px); }
+  .hero p { max-width: 23em; margin: 1rem auto 1.25rem; font-size: 17px; }
+  .actions { justify-content: center; flex-flow: row wrap; align-items: center; gap: 8px 15px; }
+  .features { grid-template-columns: 1fr; padding-block: 36px; gap: 22px; }
+  .features article { position: relative; padding: 0 0 0 52px; }
+  .features article + article { border: 0; }
+  .features svg { position: absolute; left: 3px; top: 0; width: 30px; }
+  .features p { max-width: none; margin-top: 6px; }
+  #preview { padding-top: 30px; margin-bottom: 36px; border-radius: 20px; }
+  label { padding: 7px 15px; font-size: 15px; }
+  .screens { height: min(110vw, 500px); }
+  input:not(#iphone):checked ~ .screens { height: 70vw; }
+  .screens img.ipad, .screens img.mac { mask-image: none; }
+  .document { font-size: 17px; }
+  body:has(.document) { background-position-y: 70px; }
+  footer.bar { flex-direction: column-reverse; gap: 14px; padding-block: 26px; }
+}
+@media (max-width: 360px) {
+  .brand { font-size: 16px; }
+  .brand img { width: 26px; height: 26px; }
+  nav { gap: 10px; font-size: 13px; }
+  .document h1 { font-size: 38px; }
+}
