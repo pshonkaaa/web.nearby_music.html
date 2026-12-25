@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Get a sign-in code | Nearby Music</title>
+  <meta name="description" content="Get the four-digit code for your local music profile in Nearby Music. Your name stays in your browser.">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="code.css">
+  <script type="module" src="code.js"></script>
+</head>
+<body class="code-page">
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img src="assets/icon.png" width="40" height="40" alt="">Nearby Music
+      </a>
+      <nav aria-label="Main">
+        <a href="index.html" data-text="home">Overview</a>
+        <a href="support.html" data-text="support">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <section aria-labelledby="heading">
+        <h1 id="heading" data-text="heading">Sign-in code</h1>
+        <p class="lead" data-text="lead">Enter the name you want to use for your local music profile in Nearby Music.</p>
+        <form id="generator" autocomplete="off" novalidate>
+          <label for="username" data-text="label">Name or username</label>
+          <div class="entry">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="7.5" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1z"/>
+            </svg>
+            <input id="username" type="text" autocomplete="off" autocapitalize="off" autocorrect="off"
+              spellcheck="false" aria-describedby="error" required enterkeyhint="go" dir="auto">
+          </div>
+          <p id="error" role="alert"></p>
+          <button type="submit" class="button" disabled>
+            <span data-text="get">Get code</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </button>
+          <noscript>Enable JavaScript to calculate the code in your browser.</noscript>
+        </form>
+        <div aria-live="polite" aria-atomic="true">
+          <div id="result" hidden>
+            <div class="code-line">
+              <div><output for="username" id="digits" aria-label="Sign-in code"></output></div>
+              <button type="button" id="copy">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg>
+                <span data-text="copy">Copy</span>
+              </button>
+            </div>
+            <p id="hint" data-text="hint">Return to the app. Enter the same name and use these four digits as your password.</p>
+          </div>
+        </div>
+        <p class="note" data-text="note">Your name stays in this browser. Anyone who knows it can get the same code.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap bar">
+    <span>© 2026 Nearby Music</span>
+    <a href="privacy.html" data-text="privacy">Privacy Policy</a>
+  </footer>
+</body>
+</html>
